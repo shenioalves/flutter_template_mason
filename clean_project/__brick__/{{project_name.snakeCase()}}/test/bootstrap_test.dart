@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:{{project_name.snakeCase()}}/src/core/config/app_config.dart';
 import 'package:{{project_name.snakeCase()}}/src/core/di/injection_container.dart';
 import 'package:{{project_name.snakeCase()}}/src/core/routes/route_service.dart';
 import 'package:{{project_name.snakeCase()}}/src/my_app.dart';
@@ -12,7 +13,7 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await dotenv.load(fileName: '.env');
-    await InjectionContainer.init();
+    await InjectionContainer.init(AppConfig.develop);
   });
 
   tearDownAll(() {

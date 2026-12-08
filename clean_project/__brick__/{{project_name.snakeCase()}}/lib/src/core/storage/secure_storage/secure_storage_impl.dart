@@ -11,9 +11,9 @@ class SecureStorageImpl implements SecureStorage {
 
   @override
   Future<void> saveSessionToken(String token) => _secureStorage.write(
-        value: token,
-        key: SecureStorageKey.sessionToken.name,
-      );
+    value: token,
+    key: SecureStorageKey.sessionToken.name,
+  );
 
   @override
   Future<String?> getSessionToken() =>
@@ -25,9 +25,9 @@ class SecureStorageImpl implements SecureStorage {
 
   @override
   Future<void> savePasswordResetToken(String token) => _secureStorage.write(
-        value: token,
-        key: SecureStorageKey.passwordResetToken.name,
-      );
+    value: token,
+    key: SecureStorageKey.passwordResetToken.name,
+  );
 
   @override
   Future<String?> getPasswordResetToken() =>

@@ -1,5 +1,5 @@
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class AppButton extends StatelessWidget {

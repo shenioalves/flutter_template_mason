@@ -4,10 +4,11 @@
  * COMO USAR: Renderizada automaticamente pelo AppTemplateView quando ViewState.errorToken.
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routes/app_routes.dart';
+
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
 
 /// View de erro exibida quando a sessão do usuário expirou.

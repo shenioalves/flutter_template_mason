@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Develop",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_develop.dart",
+            "args": ["--flavor", "develop"]
+        },
+        {
+            "name": "Develop (Profile)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_develop.dart",
+            "args": ["--flavor", "develop"],
+            "flutterMode": "profile"
+        },
+        {
+            "name": "Production",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_production.dart",
+            "args": ["--flavor", "production"]
+        },
+        {
+            "name": "Production (Release)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_production.dart",
+            "args": ["--flavor", "production"],
+            "flutterMode": "release"
+        }
+    ]
+}

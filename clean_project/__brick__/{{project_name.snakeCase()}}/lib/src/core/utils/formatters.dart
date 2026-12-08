@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ARQUIVO: lib/src/core/utils/formatters.dart
  * RESPONSABILIDADE: Utilitários e extensões auxiliares
  * COMO USAR: Funções utilitárias para formatação de dados.
@@ -16,17 +16,17 @@ class Formatters {
     mask: '(##) #####-####',
     filter: {'#': RegExp(r'[0-9]')},
   );
-  
+
   static final cep = MaskTextInputFormatter(
     mask: '#####-###',
     filter: {'#': RegExp(r'[0-9]')},
   );
-  
+
   static final date = MaskTextInputFormatter(
     mask: '##/##/####',
     filter: {'#': RegExp(r'[0-9]')},
   );
-  
+
   static final cnpj = MaskTextInputFormatter(
     mask: '##.###.###/####-##',
     filter: {'#': RegExp(r'[0-9]')},

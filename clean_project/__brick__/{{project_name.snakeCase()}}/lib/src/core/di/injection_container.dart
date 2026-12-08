@@ -7,6 +7,7 @@
 
 import '../../features/example/example_module.dart';
 import '../../features/splash/splash_module.dart';
+import '../config/app_config.dart';
 import '../logger/di/logger_dependencies.dart';
 import '../network/di/network_dependencies.dart';
 import '../platform/di/platform_dependencies.dart';
@@ -18,9 +19,10 @@ import 'injector_impl.dart';
 class InjectionContainer {
   static final Injector injector = InjectorImpl();
 
-  static Future<void> init() async {
-    // 1. Registra o próprio Injector no container para uso via context se necessário
+  static Future<void> init(AppConfig config) async {
+    // 1. Registra o próprio Injector e a configuração do ambiente (flavor)
     injector.registerSingleton<Injector>(injector);
+    injector.registerSingleton<AppConfig>(config);
 
     // 2. Registra Serviços Base (Network, Storage, Plataforma, etc)
     // Ex: injector.registerLazySingleton<HttpClient>(() => DioClientImpl());

@@ -4,8 +4,7 @@ import '../models/{{feature_name.snakeCase()}}_model.dart';
 import '{{feature_name.snakeCase()}}_datasource.dart';
 
 class {{feature_name.pascalCase()}}RemoteDataSourceImpl implements {{feature_name.pascalCase()}}DataSource {
-  {{feature_name.pascalCase()}}RemoteDataSourceImpl({required ApiClient apiClient})
-    : _apiClient = apiClient;
+  {{feature_name.pascalCase()}}RemoteDataSourceImpl({required this._apiClient});
 
   final ApiClient _apiClient;
 

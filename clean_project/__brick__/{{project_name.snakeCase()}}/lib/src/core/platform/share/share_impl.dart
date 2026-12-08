@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ARQUIVO: lib/src/core/platform/share/share_impl.dart
  * RESPONSABILIDADE: Indefinida
  * COMO USAR: Consultar documentação
@@ -33,9 +33,8 @@ class ShareImpl implements Share {
     String? text,
   }) async {
     final tempDir = await _appDirectories.getTempDir();
-    final tempFile = await File(
-      '${tempDir.path}/$fileName',
-    ).writeAsBytes(bytes);
+    final tempFile = await File('${tempDir.path}/$fileName')
+        .writeAsBytes(bytes);
     try {
       await _sharePlus.share(
         ShareParams(files: [XFile(tempFile.path)], text: text),

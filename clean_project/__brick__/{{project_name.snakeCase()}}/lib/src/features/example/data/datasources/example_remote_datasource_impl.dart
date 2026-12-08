@@ -4,8 +4,7 @@ import '../models/example_model.dart';
 import 'example_datasource.dart';
 
 class ExampleRemoteDataSourceImpl implements ExampleDataSource {
-  ExampleRemoteDataSourceImpl({required ApiClient apiClient})
-    : _apiClient = apiClient;
+  ExampleRemoteDataSourceImpl({required this._apiClient});
 
   final ApiClient _apiClient;
 

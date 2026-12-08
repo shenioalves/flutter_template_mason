@@ -37,6 +37,9 @@ migrate_working_dir/
 !.env.example
 .mason/
 
+# SDK local do FVM (a versão fica em .fvmrc).
+.fvm/
+
 # Symbolication related
 app.*.symbols
 

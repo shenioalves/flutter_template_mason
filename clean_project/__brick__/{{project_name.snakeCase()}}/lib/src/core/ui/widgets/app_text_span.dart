@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_typography.dart';
 
@@ -31,10 +31,10 @@ class AppTextSpan extends TextSpan {
     FontWeight? fontWeight,
     TextDecoration? decoration,
   }) : super(
-          style: typography.copyWith(
-            color: color,
-            fontWeight: fontWeight,
-            decoration: decoration,
-          ),
-        );
+         style: typography.copyWith(
+           color: color,
+           fontWeight: fontWeight,
+           decoration: decoration,
+         ),
+       );
 }

@@ -5,7 +5,7 @@
  */
 
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// View de erro exibida quando há falha no servidor (5xx).
 class ErrorServerView extends StatelessWidget {

@@ -3,7 +3,7 @@
  * RESPONSABILIDADE: Widget principal da aplicação.
  * COMO USAR: Widget raiz da aplicação, configura MaterialApp e serviços globais.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/di/injection_container.dart';
@@ -24,6 +24,9 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         // TODO(app): ajuste o título exibido pelo sistema se o nome comercial for diferente.
         title: '{{project_name.titleCase()}}',
+        // TODO(app): ajuste os idiomas suportados pelo app.
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: const [Locale('pt', 'BR')],
         theme: AppTheme.getTheme(),
         routerConfig: routeService.router,
       ),

@@ -1,22 +1,17 @@
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
     namespace = "{{org_name}}.{{project_name.snakeCase()}}"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -30,12 +25,35 @@ android {
         versionName = flutter.versionName
     }
 
+   
+    flavorDimensions += "env"
+    productFlavors {
+        create("develop") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            // TODO(app): nome exibido no launcher para o ambiente develop.
+            manifestPlaceholders["appName"] = "{{project_name.titleCase()}} Dev"
+        }
+        create("production") {
+            dimension = "env"
+            // TODO(app): nome exibido no launcher para o ambiente production.
+            manifestPlaceholders["appName"] = "{{project_name.titleCase()}}"
+        }
+    }
+
     buildTypes {
         release {
             // TODO(lojas): configure aqui a assinatura release com seu keystore de upload (não a chave pública de compras).
             // TODO(lojas): substitua debug pela signingConfig release antes de publicar; veja docs/PERSONALIZACAO.md.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

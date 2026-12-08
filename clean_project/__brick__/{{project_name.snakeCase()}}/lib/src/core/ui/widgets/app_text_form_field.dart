@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
@@ -146,9 +146,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
                   hintStyle: AppTypography.body.copyWith(
                     color: AppColors.gray_250,
                   ),
-                  contentPadding: Theme.of(
-                    context,
-                  ).inputDecorationTheme.contentPadding,
+                  contentPadding: Theme.of(context)
+                      .inputDecorationTheme
+                      .contentPadding,
                   suffixIcon: widget.isPassword
                       ? IconButton(
                           icon: AppIcon(

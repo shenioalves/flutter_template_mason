@@ -11,10 +11,11 @@ class ApiClientException implements Exception {
     this.message,
     this.responseData,
     ApiClientErrorKind? kind,
-  }) : kind = kind ??
-            (statusCode == null
-                ? ApiClientErrorKind.unexpected
-                : ApiClientErrorKind.http);
+  }) : kind =
+           kind ??
+           (statusCode == null
+               ? ApiClientErrorKind.unexpected
+               : ApiClientErrorKind.http);
 
   final int? statusCode;
   final String? message;

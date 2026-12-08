@@ -2,16 +2,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/logger/app_logger.dart';
+import '../../../../core/state/safe_emit_mixin.dart';
 import '../../domain/usecases/get_example_usecase.dart';
 import 'example_state.dart';
 
-class ExampleCubit extends Cubit<ExampleState> {
-  ExampleCubit({
-    required GetExampleUseCase getExampleUseCase,
-    required AppLogger logger,
-  }) : _getExampleUseCase = getExampleUseCase,
-       _logger = logger,
-       super(const ExampleInitial());
+class ExampleCubit extends Cubit<ExampleState>
+    with SafeEmitMixin<ExampleState> {
+  ExampleCubit({required this._getExampleUseCase, required this._logger})
+    : super(const ExampleInitial());
 
   final GetExampleUseCase _getExampleUseCase;
   final AppLogger _logger;

@@ -1,5 +1,5 @@
 // TODO(tema): adicione fontes em assets/fonts e declare-as no pubspec antes de usar fontFamily.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 

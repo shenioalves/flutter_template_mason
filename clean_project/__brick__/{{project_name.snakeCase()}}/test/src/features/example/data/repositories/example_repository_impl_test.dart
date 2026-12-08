@@ -23,9 +23,8 @@ void main() {
   });
 
   test('converte o Model para Entity ao consultar', () async {
-    when(
-      () => source.getExample(),
-    ).thenAnswer((_) async => const ExampleModel(id: '1', name: 'Teste'));
+    when(() => source.getExample())
+        .thenAnswer((_) async => const ExampleModel(id: '1', name: 'Teste'));
     final result = await repository.getExample();
     expect(
       (result as Success<ExampleFailure, ExampleEntity>).object,

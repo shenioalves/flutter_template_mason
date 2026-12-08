@@ -11,9 +11,7 @@ import '../secure_storage/secure_storage_impl.dart';
 Future<void> configureStorageDependencies(Injector injector) async {
   final sharedPreferences = await SharedPreferences.getInstance();
 
-  injector.registerSingleton<LocalStorage>(
-    LocalStorageImpl(sharedPreferences),
-  );
+  injector.registerSingleton<LocalStorage>(LocalStorageImpl(sharedPreferences));
 
   injector.registerLazySingleton<SecureStorage>(
     () => SecureStorageImpl(const FlutterSecureStorage()),

@@ -5,7 +5,7 @@
  */
 
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'error_connection_view.dart';
 import 'error_server_view.dart';

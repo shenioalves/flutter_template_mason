@@ -2,16 +2,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/logger/app_logger.dart';
+import '../../../../core/state/safe_emit_mixin.dart';
 import '../../domain/usecases/get_{{feature_name.snakeCase()}}_usecase.dart';
 import '{{feature_name.snakeCase()}}_state.dart';
 
-class {{feature_name.pascalCase()}}Cubit extends Cubit<{{feature_name.pascalCase()}}State> {
-  {{feature_name.pascalCase()}}Cubit({
-    required Get{{feature_name.pascalCase()}}UseCase get{{feature_name.pascalCase()}}UseCase,
-    required AppLogger logger,
-  }) : _get{{feature_name.pascalCase()}}UseCase = get{{feature_name.pascalCase()}}UseCase,
-       _logger = logger,
-       super(const {{feature_name.pascalCase()}}Initial());
+class {{feature_name.pascalCase()}}Cubit extends Cubit<{{feature_name.pascalCase()}}State>
+    with SafeEmitMixin<{{feature_name.pascalCase()}}State> {
+  {{feature_name.pascalCase()}}Cubit({required this._get{{feature_name.pascalCase()}}UseCase, required this._logger})
+    : super(const {{feature_name.pascalCase()}}Initial());
 
   final Get{{feature_name.pascalCase()}}UseCase _get{{feature_name.pascalCase()}}UseCase;
   final AppLogger _logger;

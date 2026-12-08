@@ -1,5 +1,5 @@
 import 'package:{{project_name.snakeCase()}}/src/core/ui/ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppIcon extends StatelessWidget {
   final IconData icon;

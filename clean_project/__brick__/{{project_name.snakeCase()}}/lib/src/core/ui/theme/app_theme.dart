@@ -1,5 +1,5 @@
 // TODO(tema): adicione fontes em assets/fonts e declare-as no pubspec antes de usar fontFamily.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_typography.dart';
@@ -48,9 +48,8 @@ class AppTheme {
           borderRadius: BorderRadius.all(Radius.circular(10)),
         ),
       ),
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.violet_0,
-      ).copyWith(inversePrimary: AppColors.blue_200),
+      colorScheme: ColorScheme.fromSeed(seedColor: AppColors.violet_0)
+          .copyWith(inversePrimary: AppColors.blue_200),
       scaffoldBackgroundColor: AppColors.violet_0,
       textTheme: textTheme,
       buttonTheme: const ButtonThemeData(

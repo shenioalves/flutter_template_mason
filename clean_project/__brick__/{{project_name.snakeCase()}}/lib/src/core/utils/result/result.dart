@@ -12,10 +12,7 @@
 sealed class Result<T extends FailureType, S> {
   const Result();
 
-  B fold<B>(
-    B Function(FailureInfo<T>) onFailure,
-    B Function(S) onSuccess,
-  ) {
+  B fold<B>(B Function(FailureInfo<T>) onFailure, B Function(S) onSuccess) {
     return switch (this) {
       Failure<T, S>(error: final error) => onFailure(error),
       Success<T, S>(object: final value) => onSuccess(value),
@@ -41,10 +38,7 @@ abstract class FailureType {}
 
 /// Container de informação sobre a falha ocorrida.
 class FailureInfo<T extends FailureType> {
-  const FailureInfo({
-    required this.type,
-    this.message,
-  });
+  const FailureInfo({required this.type, this.message});
 
   final T type;
   final String? message;

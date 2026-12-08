@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ARQUIVO: lib/src/core/utils/extensions/string_extension.dart
  * RESPONSABILIDADE: Utilitários e extensões auxiliares
  * COMO USAR: Extensões de conveniência para tipos nativos.
@@ -22,10 +22,14 @@ extension StringExtension on String {
   String get onlyDigits => replaceAll(RegExp(r'\D'), '');
 
   /// Check if the String has image format
-  bool get hasImageFormat => contains('.png') || contains('.jpg') || contains('.jpeg');
+  bool get hasImageFormat =>
+      contains('.png') || contains('.jpg') || contains('.jpeg');
 
   ///Return string with first letter in upper case
-  String capitalize({String delimiter = ' ', List<String> exceptions = const []}) {
+  String capitalize({
+    String delimiter = ' ',
+    List<String> exceptions = const [],
+  }) {
     return toLowerCase()
         .trim()
         .split(delimiter)
@@ -56,9 +60,14 @@ extension StringExtension on String {
   ///Replace all letters with accents for the same ones without
   String get removeAccentInWord {
     String text = this;
-    text = text.replaceAllMapped(RegExp(r'[áàĂ˘ãĂ¤Ă©Ă¨êĂ«íĂ¬Ă®ĂŻóĂ˛Ă´õĂ¶úĂąĂ»ĂĽçĂĂ€ÂĂĂ„ÉĂĂŠĂ‹ĂŤĂŚĂŽĂŹĂ“Ă’Ă”Ă•Ă–ĂšĂ™Ă›ĂśĂ‡]'), (match) {
-      return mapAccents[match.group(0)]!;
-    });
+    text = text.replaceAllMapped(
+      RegExp(
+        r'[áàĂ˘ãĂ¤Ă©Ă¨êĂ«íĂ¬Ă®ĂŻóĂ˛Ă´õĂ¶úĂąĂ»ĂĽçĂĂ€ÂĂĂ„ÉĂĂŠĂ‹ĂŤĂŚĂŽĂŹĂ“Ă’Ă”Ă•Ă–ĂšĂ™Ă›ĂśĂ‡]',
+      ),
+      (match) {
+        return mapAccents[match.group(0)]!;
+      },
+    );
 
     return text;
   }
@@ -70,4 +79,3 @@ extension StringNullExtensions on String? {
     return this?.isNotEmpty ?? false;
   }
 }
-
