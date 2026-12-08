@@ -1,0 +1,4 @@
+# Imagens e binários do brick não podem passar por conversão de fim de linha.
+*.png binary
+*.jpg binary
+*.jar binary
