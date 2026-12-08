@@ -94,10 +94,10 @@ O README do app contém exemplos detalhados de integração, UseCase, componente
 
 Na raiz do app:
 
-```sh
-dart format lib/src/features/products
-flutter analyze
-flutter test
+```powershell
+fvm dart format lib/src/features/products
+fvm flutter analyze
+fvm flutter test
 ```
 
 Abra a rota e confira carregamento, resposta, erro e tentativa novamente. O brick não cria backend, credenciais, autenticação completa ou testes específicos de produtos.

@@ -22,18 +22,18 @@ Este repositório gera projetos Flutter com uma organização comum de pastas, c
 
 ## 2. Preparar a máquina
 
-Instale [Flutter](https://docs.flutter.dev/install) e [Git](https://git-scm.com/downloads). Configure Android Studio/SDK e um emulador para Android. Para executar ou compilar iOS, use macOS com Xcode.
+Instale [Git](https://git-scm.com/downloads) e o [FVM](https://fvm.app/documentation/getting-started/installation), que baixa e fixa a versão do Flutter por projeto. Configure Android Studio/SDK (com a plataforma Android 37) e um emulador para Android. Para executar ou compilar iOS, use macOS com Xcode.
 
-Confira no terminal:
+Os apps gerados usam **Flutter 3.50.1 (Dart 3.14)**, fixado no arquivo `.fvmrc` de cada app, a mesma versão do DRE Metrics. Instale-a uma vez:
 
 ```sh
-flutter --version
-dart --version
+fvm install 3.50.1
+fvm flutter --version
 git --version
-flutter doctor
+fvm flutter doctor
 ```
 
-O projeto declara Dart `^3.10.7`: use Flutter com Dart compatível. Resolva os problemas da plataforma desejada indicados por `flutter doctor`.
+Resolva os problemas da plataforma desejada indicados por `flutter doctor`. Sem FVM, instale o [Flutter 3.50.1](https://docs.flutter.dev/install) diretamente e use os comandos sem o prefixo `fvm`.
 
 ## 3. Instalar o Mason
 
@@ -98,11 +98,14 @@ Siga [Criar feature](clean_feature/README.md).
 
 ## O que o template inclui
 
-- API configurável por `.env` e `.env.example`.
+- Flutter 3.50.1 fixado por FVM (`.fvmrc`), com Material pelo pacote `material_ui`.
+- Ambientes `develop` e `production` (flavors Android e schemes iOS), com `lib/main_develop.dart`, `lib/main_production.dart` e `bootstrap`.
+- URL da API por ambiente no `.env` (`API_URL_DEV` e `API_URL_PROD`).
+- Android com AGP 9.3.1, Gradle 9.5.0, Kotlin integrado e `compileSdk` 37.
 - Contratos de injeção de dependências, rede, storage e logger.
 - Clean Architecture com organização por features.
 - Models com parsing explícito e conversão para Entities.
-- Cubits com estados de loading, sucesso e erro.
+- Cubits com estados de loading, sucesso e erro, protegidos por `SafeEmitMixin`.
 - Componentes compartilhados, tema e centralização de assets.
 - Testes com `flutter_test`, `mocktail` e `bloc_test`.
 - Configuração opcional de assinaturas e publicação nas lojas.
@@ -112,7 +115,22 @@ Siga [Criar feature](clean_feature/README.md).
 
 Edite `clean_project/__brick__` ou `clean_feature/__brick__`. As expressões com chaves duplas são variáveis Mason; não substitua por nomes reais. Mantenha a feature `example` coerente com `clean_feature`.
 
-Para validar, gere um app em uma pasta nova, siga seu README, gere também uma feature e execute `flutter analyze` e `flutter test` **no app gerado**. Não rode o analyzer nos arquivos que ainda contêm variáveis Mason.
+Para validar, gere um app em uma pasta nova, siga seu README, gere também uma feature e rode as verificações **no app gerado**. Não rode o analyzer nos arquivos que ainda contêm variáveis Mason. No PowerShell, na raiz deste repositório:
+
+```powershell
+mason get
+mason make clean_project --project_name app_teste --org_name com.exemplo -o C:\dev\tmp
+Set-Location C:\dev\tmp\app_teste
+Copy-Item .env.example .env
+fvm flutter pub get
+mason make clean_feature --feature_name pedidos -o lib/src/features
+fvm dart format --output=none --set-exit-if-changed lib test
+fvm flutter analyze
+fvm flutter test
+fvm flutter build apk --debug --flavor develop -t lib/main_develop.dart
+```
+
+Apague a pasta de teste ao terminar. Ao trocar a versão do Flutter, atualize `.fvmrc` e `environment` no `pubspec.yaml` do brick e os textos que citam a versão.
 
 O `mason.yaml` da raiz usa caminhos locais. O do app usa Git; troque para `path` local ao testar mudanças ainda não publicadas. Versione `mason-lock.json` no app. Para fixar uma revisão da equipe, adicione `ref: <tag-ou-commit-real>` ao bloco `git` e rode `mason get`. A versão em `brick.yaml` não cria uma tag automaticamente.
 
@@ -126,5 +144,8 @@ O `mason.yaml` da raiz usa caminhos locais. O do app usa Git; troque para `path`
 | Arquivo já existe | Confira o diff; não sobrescreva trabalho em andamento |
 | Caminho longo no Windows | Prefira clone e destino curtos, como `C:\dev\templates` |
 | Mudança local não aparece | Confira se o brick aponta para `path` local ou Git |
+| `Entrypoint develop rodado com --flavor production` | Use o mesmo nome no `--flavor` e no `-t lib/main_<flavor>.dart` |
+| `API_URL_DEV não definido no .env` | Crie o `.env` a partir do `.env.example` e preencha a URL do ambiente |
+| Versão do Dart incompatível no `pub get` | Rode com `fvm flutter`, para usar o 3.50.1 do `.fvmrc` |
 
 Se caminhos longos ainda forem um problema, habilite `git config --global core.longpaths true`. Em máquina corporativa, peça à equipe responsável para verificar a política de caminhos longos do Windows.

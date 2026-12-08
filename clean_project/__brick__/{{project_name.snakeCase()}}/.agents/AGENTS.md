@@ -18,4 +18,8 @@ Regras principais:
 - Cubits recebem dependências pelo construtor e não recebem `BuildContext`.
 - GetIt só aparece na implementação do Injector.
 - Não versionar `.env`, tokens, senhas ou chaves privadas.
+- SDK fixado em `.fvmrc` (Flutter 3.50.1): rode os comandos com `fvm`.
+- Importe `package:material_ui/material_ui.dart`, nunca `package:flutter/material.dart`.
+- Todo Cubit usa `SafeEmitMixin`.
+- Rode `--flavor X` sempre com `-t lib/main_X.dart`. Valores por ambiente ficam em `core/config/app_config.dart`.
 - Não misturar mudanças de arquitetura com uma feature sem decisão explícita.

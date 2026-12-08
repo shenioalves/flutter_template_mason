@@ -4,11 +4,12 @@ Use a busca global do editor por `TODO`. Cada comentário descreve o que precisa
 
 | Área | Arquivo | O que fazer |
 | --- | --- | --- |
-| API | `.env.example`, `.env` e `lib/src/core/network/di/network_dependencies.dart` | Definir URL pública e timeouts |
+| API | `.env.example`, `.env` e `lib/src/core/network/di/network_dependencies.dart` | Definir `API_URL_DEV`, `API_URL_PROD` e timeouts |
+| Ambientes | `lib/src/core/config/app_config.dart`, `android/app/build.gradle.kts` e configurations do Xcode | Nomes por ambiente e valores como Firebase; veja o README |
 | Nome/versão | `pubspec.yaml` | Ajustar descrição e versão |
 | Android | `android/app/build.gradle.kts` | Conferir applicationId e configurar assinatura release |
-| Android visual | `android/app/src/main/AndroidManifest.xml` | Nome, ícone e permissões |
-| iOS | `ios/Runner/Info.plist` e Runner no Xcode | Nome, permissões, Bundle Identifier, Team e assinatura |
+| Android visual | `manifestPlaceholders["appName"]` em `android/app/build.gradle.kts` e `AndroidManifest.xml` | Nome por flavor, ícone e permissões |
+| iOS | `APP_DISPLAY_NAME` e Bundle Identifier de cada configuration no Xcode, `ios/Runner/Info.plist` | Nome, permissões, Team e assinatura por ambiente |
 | Tema | `lib/src/core/ui/theme/` | Cores, fontes e estilos |
 | Responsividade | `lib/src/core/ui/utils/responsive_utils.dart` | Dimensões de referência |
 | Imagens | `assets/`, `app_assets.dart` e `pubspec.yaml` | Arquivos reais e declaração de pastas |

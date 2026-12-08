@@ -4,7 +4,7 @@ Este brick cria o app, Android/iOS, arquitetura, exemplo funcional, testes e doc
 
 ## 1. Preparar as ferramentas
 
-Siga a [instalação de Flutter, Git e Mason](../README.md). Confira `flutter doctor` e `mason --version`.
+Siga a [instalação de FVM, Flutter 3.50.1, Git e Mason](../README.md). Confira `fvm flutter doctor` e `mason --version`.
 
 ## 2. Gerar o projeto
 
@@ -42,26 +42,32 @@ Entre na pasta **gerada**, ajustando ao destino escolhido:
 cd ../apps/meu_app
 ```
 
-Crie sua configuração local no PowerShell:
+O app já vem com `.fvmrc` apontando para o Flutter 3.50.1. Crie sua configuração local e baixe as bibliotecas no PowerShell:
 
 ```powershell
+fvm install
 Copy-Item .env.example .env
+fvm flutter pub get
+fvm flutter analyze
+fvm flutter test
+fvm flutter devices
+fvm flutter run --flavor develop -t lib/main_develop.dart -d ID_DO_DISPOSITIVO
 ```
 
-No macOS/Linux: `cp .env.example .env`.
+No macOS/Linux, copie com `cp .env.example .env`. Substitua `ID_DO_DISPOSITIVO` por um ID listado em `flutter devices`. Não é preciso rodar `flutter create`: o brick já traz Android e iOS, e o Flutter baixa o wrapper do Gradle no primeiro build. iOS requer macOS/Xcode.
 
-Baixe as bibliotecas e complete os arquivos de plataforma gerados pelo Flutter:
+### Ambientes develop e production
 
-```sh
-flutter pub get
-flutter create --platforms=android,ios --org com.exemplo .
-flutter analyze
-flutter test
-flutter devices
-flutter run -d ID_DO_DISPOSITIVO
-```
+O app gerado tem dois ambientes. Escolha sempre o flavor e o entrypoint de mesmo nome:
 
-Substitua `com.exemplo` pela organização informada ao Mason e `ID_DO_DISPOSITIVO` por um ID listado em `flutter devices`. O `flutter create` é usado **uma vez no app recém-gerado** para completar arquivos como o wrapper do Gradle, ausente do brick. Não use `--overwrite`; confira o diff se repetir em um projeto já desenvolvido. iOS requer macOS/Xcode.
+| Quero rodar… | Comando |
+| --- | --- |
+| Desenvolvimento | `fvm flutter run --flavor develop -t lib/main_develop.dart` |
+| Produção | `fvm flutter run --flavor production -t lib/main_production.dart` |
+| Com back local | acrescente `--dart-define=API_URL=http://10.0.2.2:8080` |
+| Web | `fvm flutter run -d chrome -t lib/main_develop.dart` (sem `--flavor`) |
+
+A URL de cada ambiente fica no `.env`: `API_URL_DEV` para develop e `API_URL_PROD` para production. O develop instala ao lado do production, com `.dev` no identificador e "Dev" no nome do app. Se o flavor e o entrypoint não baterem, o app para com uma mensagem dizendo o comando certo. O README do app explica como o mecanismo funciona e como criar outro ambiente.
 
 Ao abrir, a splash leva ao exemplo. Toque em **Carregar exemplo**: aparecerá **Meu primeiro exemplo**, usando dados locais. Não é preciso ter uma API pronta. A implementação remota também está disponível para o exercício descrito no README do app.
 

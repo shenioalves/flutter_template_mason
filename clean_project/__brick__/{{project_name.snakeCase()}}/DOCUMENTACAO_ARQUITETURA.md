@@ -13,6 +13,7 @@ O [README](README.md) é o guia prático. Este arquivo resume as regras para rev
 - Use Injector; GetIt é detalhe interno. Cubits de tela são factories.
 - ApiClient abstrai Dio; erros técnicos não são exibidos diretamente ao usuário.
 - Tokens de sessão e redefinição possuem chaves e ciclos de vida diferentes.
+- Ambientes `develop` e `production`: cada entrypoint `lib/main_<flavor>.dart` chama `bootstrap` com o `AppConfig` do ambiente, registrado no Injector. Valores por ambiente ficam no `AppConfig`, não espalhados pelo código.
 - `.env` guarda configuração pública, não segredos. Compras são descritas em `docs/ASSINATURAS.md`.
 - Use AppWidgets, tema e AppAssets. Declare os arquivos reais no pubspec.
 - Testes espelham camadas e substituem rede/plugins por mocks ou fakes.
