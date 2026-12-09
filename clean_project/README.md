@@ -15,17 +15,21 @@ mason get
 mason make clean_project --project_name meu_app --org_name com.exemplo -o ../apps
 ```
 
-Para usar Git, instale uma vez:
+Para usar a versão publicada no Git, instale globalmente uma vez, de qualquer pasta:
 
 ```sh
 mason add -g clean_project --git-url https://github.com/shenioalves/flutter_template_mason.git --git-path clean_project
+mason add -g clean_feature --git-url https://github.com/shenioalves/flutter_template_mason.git --git-path clean_feature
 ```
 
-Depois, na pasta que vai guardar os apps:
+Com o brick global, gere em qualquer pasta. Rode na pasta de destino ou indique-a com `-o`:
 
 ```sh
 mason make clean_project --project_name meu_app --org_name com.exemplo
+mason make clean_project --project_name meu_app --org_name com.exemplo -o C:/dev/apps
 ```
+
+Atualize os bricks globais com `mason upgrade -g`. No Windows, instale o global a partir de um clone em pasta curta, com `mason add -g clean_project --path C:/dev/flutter_template_mason/clean_project`; o [README principal](../README.md#usar-a-versão-publicada-no-git-instalação-global) explica o motivo.
 
 | Variável | Exemplo | Significado |
 | --- | --- | --- |
@@ -73,7 +77,9 @@ Ao abrir, a splash leva ao exemplo. Toque em **Carregar exemplo**: aparecerá **
 
 ## 4. Preparar o gerador de features
 
-O app inclui `mason.yaml` apontando para Git. Com a versão desejada publicada:
+Se você instalou o `clean_feature` globalmente (`mason add -g`), pule esta etapa: o `mason make clean_feature` já funciona na raiz do app.
+
+Para fixar o brick por projeto, o app inclui `mason.yaml` apontando para Git. Com a versão desejada publicada:
 
 ```sh
 mason get

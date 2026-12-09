@@ -68,30 +68,52 @@ mason make clean_project
 
 Resultado: `../apps/meu_app`. Continue no [guia do projeto](clean_project/README.md#3-preparar-e-executar-o-app).
 
-### Usar a versão publicada no Git
+### Usar a versão publicada no Git (instalação global)
 
-Instale uma vez, de qualquer pasta:
+Instale os dois bricks **uma vez**, de qualquer pasta. O `-g` registra o brick no seu usuário, e não em um projeto, então o `mason make` passa a funcionar em qualquer pasta da máquina, sem `mason.yaml` nem `mason get`:
 
 ```sh
 mason add -g clean_project --git-url https://github.com/shenioalves/flutter_template_mason.git --git-path clean_project
+mason add -g clean_feature --git-url https://github.com/shenioalves/flutter_template_mason.git --git-path clean_feature
+mason list -g
 ```
 
-Entre na pasta que vai guardar seus aplicativos e execute:
+O `mason list -g` deve mostrar `clean_project` e `clean_feature`.
+
+> **Windows:** o Mason guarda a cópia do Git em `%USERPROFILE%\m_cache\git\<nome longo>`, e os caminhos do `clean_project` passam de 260 caracteres. O `mason make clean_project` falha com `PathNotFoundException ... kotlin\{{org_name.pathCase()}}`, mesmo com caminhos longos habilitados. No Windows, instale o global a partir de um clone em pasta curta:
+>
+> ```powershell
+> git clone https://github.com/shenioalves/flutter_template_mason.git C:/dev/flutter_template_mason
+> mason add -g clean_project --path C:/dev/flutter_template_mason/clean_project
+> mason add -g clean_feature --path C:/dev/flutter_template_mason/clean_feature
+> ```
+>
+> O resultado é o mesmo: o brick fica global e funciona em qualquer pasta. Para atualizar, rode `git pull` no clone.
+
+Depois, gere o app onde quiser. Há duas formas:
 
 ```sh
-mason make clean_project
+# 1. Entrar na pasta de destino: cria ./meu_app
+cd C:/dev/apps
+mason make clean_project --project_name meu_app --org_name com.exemplo
+
+# 2. Ficar em qualquer pasta e indicar o destino com -o: cria C:/dev/apps/meu_app
+mason make clean_project --project_name meu_app --org_name com.exemplo -o C:/dev/apps
 ```
 
-Isso cria a subpasta `meu_app`. O Git só entrega alterações já commitadas e enviadas ao remoto. Para testar mudanças locais, use a opção anterior. Consulte as opções de [instalação](https://docs.brickhub.dev/mason-add/) e [destino da geração](https://docs.brickhub.dev/mason-make/).
+O brick sempre cria a subpasta com o nome do projeto dentro do destino. Sem `--project_name` e `--org_name`, o Mason pergunta os valores. Não gere dentro de outro app Flutter.
+
+Para receber uma versão nova do template já publicada, rode `mason upgrade -g` (ou `git pull` no clone, se instalou por `--path`). O Git só entrega alterações já commitadas e enviadas ao remoto. Para testar mudanças locais, use a opção anterior. Se você instalou o brick global a partir de uma pasta local, o `mason add -g` com `--git-url` substitui essa instalação. Consulte as opções de [instalação](https://docs.brickhub.dev/mason-add/) e [destino da geração](https://docs.brickhub.dev/mason-make/).
 
 ## 5. No dia a dia
 
-Na raiz do app criado, depois de configurar o brick:
+Na raiz do app criado:
 
-### Na mesma raiz das suas features
 ```sh
+# com o clean_feature global, basta:
+mason make clean_feature --feature_name pedidos -o lib/src/features
+# usando o mason.yaml do app, rode antes:
 mason get
-mason make clean_feature
 ```
 
 Siga [Criar feature](clean_feature/README.md).
